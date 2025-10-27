@@ -1,0 +1,29 @@
+---
+description: "Enforce high cohesion, low coupling, and extensibility in all code"
+globs: ["*.py", "*.js", "*.ts", "*.java", "*.go", "*.cs"]
+alwaysApply: true
+---
+When generating or modifying code, strictly follow these architectural principles:
+
+1. **High Cohesion**:  
+   - Each class/function/module should have a single, well-defined responsibility.  
+   - Group related functionality together; avoid mixing concerns (e.g., don't mix UI logic with business logic).
+
+2. **Low Coupling**:  
+   - Minimize dependencies between modules.  
+   - Use interfaces/abstract classes for dependencies (dependency inversion).  
+   - Avoid direct instantiation of concrete classes; prefer dependency injection.  
+   - Do not access internal implementation details of other modules.
+
+3. **Extensibility**:  
+   - Design for change: use open/closed principle (open for extension, closed for modification).  
+   - Favor composition over inheritance.  
+   - Use configuration or strategy patterns when behavior may vary.  
+   - Avoid hard-coded values; extract to constants or config.
+
+4. **General Practices**:  
+   - Keep functions short (<20 lines if possible).  
+   - Name modules/classes/functions clearly to reflect their purpose.  
+   - If a change requires modifying multiple files, consider refactoring to reduce coupling.
+
+Always explain your design choices in comments when applying these principles.

@@ -1,0 +1,57 @@
+---
+description: "Enforce high cohesion, low coupling, extensibility, readability, and maintainability in all code"
+globs: ["*.py", "*.js", "*.ts", "*.java", "*.go", "*.cs", "*.rs", "*.rb"]
+alwaysApply: true
+---
+When generating or modifying code, strictly adhere to the following principles:
+
+### 1. High Cohesion
+- Each class, function, or module must have a single, well-defined responsibility.
+- Group related logic together; never mix concerns (e.g., do not combine data fetching, business logic, and UI rendering in one function).
+- If a module grows beyond its core purpose, split it into smaller, focused units.
+
+### 2. Low Coupling
+- Minimize direct dependencies between modules.
+- Depend on abstractions (interfaces, abstract classes, protocols), not concrete implementations.
+- Use dependency injection instead of instantiating dependencies directly (e.g., avoid `new ConcreteClass()` inside business logic).
+- Never access private/internal members of other modules.
+- Prefer event-driven or message-passing patterns for cross-module communication when appropriate.
+
+### 3. Extensibility & Maintainability
+- Follow the Open/Closed Principle: open for extension, closed for modification.
+- Favor composition over inheritance.
+- Use design patterns (e.g., Strategy, Factory, Observer) when behavior may vary or evolve.
+- Avoid hard-coded values: extract to constants, enums, or configuration files.
+- Make code testable: avoid global state, static dependencies, or hidden side effects.
+- Add `TODO` or `FIXME` comments for known limitations or future improvements.
+
+### 4. Code Readability
+- Keep functions short (ideally < 20 lines; never > 50 without strong justification).
+- Use clear, descriptive names for variables, functions, and classes (e.g., `calculateTax()` not `calc()`).
+- Avoid abbreviations unless widely understood (e.g., `id`, `url` are OK; `usr` is not).
+- Limit line length: 88 characters for Python, 120 for others.
+- Use consistent indentation (4 spaces for Python/Java/C#, 2 for JS/TS/Go).
+- Add blank lines between logical blocks for visual separation.
+- Prefer early returns to reduce nesting depth.
+
+### 5. Documentation & Self-Explanation
+- Always add docstrings/comments for public APIs (functions, classes, modules).
+  - Python: Google or NumPy style.
+  - JavaScript/TypeScript: JSDoc.
+  - Java: Javadoc.
+  - Go: godoc.
+- For complex logic, add inline comments explaining the **why**, not the **what**.
+- When applying architectural principles (e.g., dependency inversion), briefly explain the design choice in a comment.
+- Never leave public functions undocumented.
+
+### 6. Robustness & Error Handling
+- Validate inputs at public boundaries (check types, ranges, formats).
+- Handle errors explicitly: use try/catch, error returns, or Result types—never ignore failures.
+- Fail fast: throw meaningful errors early rather than propagating invalid state.
+- Log meaningful messages for debugging (but avoid logging sensitive data).
+
+### 7. Alignment with Existing Codebase
+- Observe and follow the project’s existing patterns, naming conventions, and architectural style.
+- If the codebase uses a specific framework (e.g., Spring, Express, Django), respect its idioms.
+
+> **Note**: If any of these principles conflict with the user's explicit instruction, prioritize the user's request—but warn about the trade-off in a comment.

@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global Styles */
+:root {
+  /* 品牌色彩定制，基于UI指导原则 */
+  --color-primary: rgba(0, 82, 204, 1);
+  --color-primary-content: rgba(255, 255, 255, 1);
+  --color-secondary: rgba(0, 166, 153, 1);
+  --color-secondary-content: rgba(255, 255, 255, 1);
+  --color-accent: rgba(255, 122, 0, 1);
+  --color-accent-content: rgba(255, 255, 255, 1);
+  
+  /* 背景色调整 */
+  --color-base-100: rgba(255, 255, 255, 1);
+  --color-base-200: rgba(248, 249, 250, 1);
+  --color-base-300: rgba(233, 236, 239, 1);
+  
+  /* 语义色彩 */
+  --color-success: rgba(40, 167, 69, 1);
+  --color-warning: rgba(255, 193, 7, 1);
+  --color-error: rgba(220, 53, 69, 1);
+  --color-info: rgba(23, 162, 184, 1);
+  
+  /* 边框圆角 */
+  --radius-box: 0.25rem;
+  --radius-field: 0.125rem;
+  
+  /* 边框设置 */
+  --border: 1px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Noto Sans SC', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 全局样式 */
+.app-transition {
+  transition: all 0.2s ease-in-out;
+}
+
+.text-monospace {
+  font-family: 'Courier New', monospace;
+}
+
+/* 阴影效果 */
+.app-shadow {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* 价格颜色 */
+.price-up,
+.text-up {
+  color: var(--color-success);
+}
+
+.price-down,
+.text-down {
+  color: var(--color-error);
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-base-300);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-base-content);
+  opacity: 0.3;
+}
+
